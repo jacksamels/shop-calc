@@ -1,6 +1,6 @@
 :root {
-  --bg: #1b1712; --panel: #26211a; --key: #3a3229; --key-hi: #4a4035;
-  --fn: #5a4c3d; --op: #c8873a; --op-hi: #dc9a4c; --text: #f4ece1; --muted: #b3a593;
+  --bg: #1c1713; --panel: #2e261f; --key: #54473b; --key-hi: #6b5b4c;
+  --fn: #c9ae8b; --op: #ff9526; --op-hi: #ffb444; --text: #fff8ee; --muted: #c9bba8;
   --safe-b: env(safe-area-inset-bottom); --safe-t: env(safe-area-inset-top);
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -35,14 +35,16 @@ button { font: inherit; color: inherit; border: 0; background: none; touch-actio
 .unit span.on { color: var(--op-hi); font-weight: 600; }
 .unit .swap { color: var(--muted); }
 
-.keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-.keys button { height: clamp(52px, 8.5dvh, 76px); border-radius: 16px; background: var(--key); font-size: 28px; }
+.keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 10px; justify-items: center; }
+.keys button { width: min(100%, 9.6dvh); aspect-ratio: 1; border-radius: 50%; background: var(--key); font-size: 30px; }
 .keys button:active { background: var(--key-hi); }
-.keys .fn { background: var(--fn); font-size: 22px; }
-.keys .small { font-size: 17px; }
-.keys .op { background: var(--op); font-size: 32px; color: #1b1712; }
-.keys .op.armed { background: var(--text); }
-.keys .eq { background: var(--op-hi); font-size: 32px; color: #1b1712; }
+.keys .fn { background: var(--fn); color: #24190f; font-size: 26px; font-weight: 500; }
+.keys .fn:active { background: #e0c7a5; }
+.keys .fn.small { font-size: 17px; padding: 0; white-space: nowrap; letter-spacing: -0.02em; }
+.keys .op { background: var(--op); font-size: 36px; color: #fff; }
+.keys .op:active { background: #ffb15e; }
+.keys .op.armed { background: var(--text); color: var(--op); }
+.keys .eq { background: var(--op-hi); font-size: 36px; color: #fff; }
 
 .tabbar { display: flex; background: var(--panel); border-top: 1px solid #000; padding-bottom: var(--safe-b); }
 .tabbar button { flex: 1; padding: 8px 0 6px; font-size: 11px; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px; }
@@ -62,36 +64,3 @@ button { font: inherit; color: inherit; border: 0; background: none; touch-actio
 .tabbar .ico.sp { font-size: 16px; }
 .keys .slash { font-size: 34px; font-weight: 600; }
 
-/* ===== Glass look (preview: open the app with ?glass) ===== */
-body.glass {
-  --text: #fffaf3; --muted: rgba(255,250,243,.72);
-  background:
-    radial-gradient(120% 60% at 15% 10%, #e0a15a 0%, transparent 55%),
-    radial-gradient(90% 50% at 95% 35%, #8a4b22 0%, transparent 60%),
-    radial-gradient(120% 70% at 50% 110%, #3b2416 0%, transparent 60%),
-    repeating-linear-gradient(100deg, rgba(255,255,255,.035) 0 2px, transparent 2px 9px),
-    linear-gradient(165deg, #b8733a, #5a321b 55%, #24150d);
-  background-attachment: fixed;
-}
-body.glass .pill, body.glass .seg, body.glass .unit,
-body.glass .keys button, body.glass .tabbar, body.glass .sheet {
-  background: linear-gradient(160deg, rgba(255,255,255,.22), rgba(255,255,255,.06));
-  -webkit-backdrop-filter: blur(22px) saturate(170%); backdrop-filter: blur(22px) saturate(170%);
-  border: 1px solid rgba(255,255,255,.28);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -1px 0 rgba(0,0,0,.12), 0 6px 18px rgba(0,0,0,.18);
-  color: var(--text);
-}
-body.glass .keys button { border-radius: 999px; }
-body.glass .keys button:active { background: rgba(255,255,255,.34); transform: scale(.96); }
-body.glass .keys .fn { background: linear-gradient(160deg, rgba(255,255,255,.30), rgba(255,255,255,.12)); }
-body.glass .keys .op, body.glass .keys .eq {
-  background: linear-gradient(160deg, rgba(255,196,120,.85), rgba(214,128,48,.75)); color: #2a1609;
-  border-color: rgba(255,230,190,.6);
-}
-body.glass .keys .op.armed { background: rgba(255,250,243,.9); }
-body.glass .seg button.on { background: rgba(255,255,255,.3); color: var(--text); }
-body.glass .unit span.on { color: #ffd59c; }
-body.glass .display { text-shadow: 0 2px 12px rgba(0,0,0,.25); }
-body.glass .tabbar { margin: 0 14px calc(var(--safe-b) + 6px); border-radius: 30px; padding: 4px 0; }
-body.glass .tabbar button.active { color: #ffd59c; }
-body.glass .sheet { border-radius: 0; background: rgba(40,24,14,.55); }

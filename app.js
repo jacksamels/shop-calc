@@ -6,9 +6,6 @@
     set(k, v) { try { localStorage.setItem('wc.' + k, JSON.stringify(v)); } catch {} },
   };
 
-  // Design preview: add ?glass to the URL to try the glass look.
-  if (/glass/.test(location.search)) document.body.classList.add('glass');
-
   // ---------- Tabs ----------
   document.getElementById('tabbar').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-view]');
