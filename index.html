@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Shop Calc</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Shop Calc">
+  <meta name="theme-color" content="#1b1712">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="views">
+    <!-- CALCULATOR -->
+    <section class="view active" id="view-calc" aria-label="Calculator">
+      <header class="topbar">
+        <button class="pill" id="historyBtn" aria-label="History">History</button>
+        <div class="seg" id="precision" role="group" aria-label="Fraction precision">
+          <button data-denom="16">1/16</button><button data-denom="32">1/32</button>
+        </div>
+      </header>
+
+      <div class="display" id="display">
+        <div class="expr" id="expr">&nbsp;</div>
+        <div class="result" id="result">0″</div>
+        <div class="alt" id="alt">&nbsp;</div>
+      </div>
+
+      <div class="unitbar">
+        <button class="unit" id="unitBtn" aria-label="Switch units">
+          <span data-u="in">inches</span><span class="swap">⇄</span><span data-u="mm">mm</span>
+        </button>
+      </div>
+
+      <div class="keys" id="keys">
+        <button data-k="C" class="fn">C</button>
+        <button data-k="back" class="fn" aria-label="Backspace">⌫</button>
+        <button data-k="frac" class="fn" aria-label="Fraction bar">a/b</button>
+        <button data-k="÷" class="op">÷</button>
+
+        <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+        <button data-k="×" class="op">×</button>
+
+        <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+        <button data-k="−" class="op">−</button>
+
+        <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+        <button data-k="+" class="op">+</button>
+
+        <button data-k="space" class="fn small" aria-label="Whole number then fraction">whole␣</button>
+        <button data-k="0">0</button>
+        <button data-k=".">.</button>
+        <button data-k="=" class="eq">=</button>
+      </div>
+
+      <div class="sheet" id="historySheet" hidden>
+        <div class="sheet-head"><strong>History</strong>
+          <span><button class="pill" id="clearHistory">Clear</button> <button class="pill" id="closeHistory">Done</button></span>
+        </div>
+        <ul id="historyList"></ul>
+      </div>
+    </section>
+
+    <!-- PLACEHOLDERS (built in later steps) -->
+    <section class="view" id="view-board" aria-label="Board feet">
+      <div class="soon"><h2>Board Feet &amp; Cost</h2><p>Coming next.</p></div>
+    </section>
+    <section class="view" id="view-angles" aria-label="Angles">
+      <div class="soon"><h2>Angles &amp; Miters</h2><p>Coming next.</p></div>
+    </section>
+    <section class="view" id="view-spacing" aria-label="Spacing">
+      <div class="soon"><h2>Spacing</h2><p>Coming next.</p></div>
+    </section>
+  </main>
+
+  <nav class="tabbar" id="tabbar">
+    <button data-view="calc" class="active"><span class="ico">±</span>Calc</button>
+    <button data-view="board"><span class="ico">▤</span>Board Ft</button>
+    <button data-view="angles"><span class="ico">∠</span>Angles</button>
+    <button data-view="spacing"><span class="ico sp">┇┇</span>Spacing</button>
+  </nav>
+
+  <script src="units.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
