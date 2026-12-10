@@ -1,6 +1,6 @@
 :root {
-  --bg: #1c1713; --panel: #2e261f; --key: #54473b; --key-hi: #6b5b4c;
-  --fn: #c9ae8b; --op: #ff9526; --op-hi: #ffb444; --text: #fff8ee; --muted: #c9bba8;
+  --bg: #000; --panel: #1c1c1e; --key: #333336; --key-hi: #5a5a5e;
+  --fn: #5c5c60; --op: #ff9f0a; --op-hi: #ff9f0a; --text: #fff; --muted: #a5a5aa;
   --safe-b: env(safe-area-inset-bottom); --safe-t: env(safe-area-inset-top);
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -10,7 +10,7 @@ body { display: flex; flex-direction: column; height: 100dvh; user-select: none;
 button { font: inherit; color: inherit; border: 0; background: none; touch-action: manipulation; cursor: pointer; }
 
 #views { flex: 1; position: relative; overflow: hidden; }
-.view { display: none; position: absolute; inset: 0; flex-direction: column; padding: calc(var(--safe-t) + 8px) 12px 8px; }
+.view { display: none; position: absolute; inset: 0; flex-direction: column; padding: calc(var(--safe-t) + 8px) 16px 10px; }
 .view.active { display: flex; }
 
 .topbar { display: flex; justify-content: space-between; align-items: center; }
@@ -29,26 +29,26 @@ button { font: inherit; color: inherit; border: 0; background: none; touch-actio
 .result .approx { color: var(--op); font-size: .6em; vertical-align: middle; margin-right: 4px; }
 .alt { color: var(--muted); font-size: 16px; margin-top: 4px; line-height: 1.4; }
 
-.unitbar { display: flex; justify-content: center; margin: 4px 0 10px; }
-.unit { display: flex; align-items: center; gap: 10px; background: var(--panel); border-radius: 14px; padding: 10px 22px; font-size: 18px; }
+.unitbar { display: flex; justify-content: center; margin: 2px 0 10px; }
+.unit { display: flex; align-items: center; gap: 10px; background: var(--panel); border-radius: 999px; padding: 7px 20px; font-size: 16px; }
 .unit span[data-u] { color: var(--muted); }
 .unit span.on { color: var(--op-hi); font-weight: 600; }
 .unit .swap { color: var(--muted); }
 
-.keys { --k: min(calc((100vw - 24px - 36px) / 4), 10.2dvh);
-  display: grid; grid-template-columns: repeat(4, var(--k)); gap: 12px; justify-content: center; }
-.keys button { width: var(--k); height: var(--k); border-radius: 50%; padding: 0; margin: 0;
+.keys { --h: min(calc((100vw - 32px - 30px) / 4 * 0.94), 10dvh);
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; justify-items: center; }
+.keys button { width: min(100%, calc(var(--h) / 0.94)); height: var(--h); border-radius: 999px; padding: 0; margin: 0;
   display: flex; align-items: center; justify-content: center; line-height: 1; text-align: center; -webkit-appearance: none; appearance: none; background: var(--key); font-size: 25.5px; }
 .keys button:active { background: var(--key-hi); }
-.keys .fn { background: var(--fn); color: #24190f; font-size: 22.1px; font-weight: 500; }
-.keys .fn:active { background: #e0c7a5; }
+.keys .fn { background: var(--fn); color: #fff; font-size: 22.1px; font-weight: 400; }
+.keys .fn:active { background: #8a8a8f; }
 .keys .fn.small { font-size: 14.4px; padding: 0; white-space: nowrap; letter-spacing: -0.02em; }
 .keys .op { background: var(--op); font-size: 30.6px; color: #fff; }
-.keys .op:active { background: #ffb15e; }
-.keys .op.armed { background: var(--text); color: var(--op); }
+.keys .op:active, .keys .eq:active { background: #ffc46b; }
+.keys .op.armed { background: #fff; color: var(--op); }
 .keys .eq { background: var(--op-hi); font-size: 30.6px; color: #fff; }
 
-.tabbar { display: flex; background: var(--panel); border-top: 1px solid #000; padding-bottom: var(--safe-b); }
+.tabbar { display: flex; background: #0d0d0e; border-top: 1px solid #1c1c1e; padding-bottom: var(--safe-b); }
 .tabbar button { flex: 1; padding: 8px 0 6px; font-size: 11px; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .tabbar .ico { font-size: 20px; height: 24px; line-height: 24px; letter-spacing: -2px; }
 .tabbar button.active { color: var(--op-hi); }
@@ -64,8 +64,11 @@ button { font: inherit; color: inherit; border: 0; background: none; touch-actio
 .soon { margin: auto; text-align: center; color: var(--muted); }
 .soon h2 { color: var(--text); }
 .tabbar .ico.sp { font-size: 16px; }
-.keys .slash { font-size: 28.9px; font-weight: 600; }
+.keys .slash { font-size: 28.9px; font-weight: 400; }
 
 
 /* Optical centering: math symbols sit low in most fonts */
 .keys .op, .keys .eq { padding-bottom: 0.12em; }
+
+.display > * { flex: none; }
+.expr { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; direction: rtl; unicode-bidi: plaintext; }

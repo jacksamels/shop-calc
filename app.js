@@ -196,11 +196,16 @@
 
   // Shrink the result only when a long number would not fit the screen width.
   function fitResult() {
-    const el = $('result'), box = $('display');
-    el.style.fontSize = '';
-    const availW = box.clientWidth - 8;
-    const availH = box.clientHeight - $('expr').offsetHeight - $('alt').offsetHeight - 20;
-    const scale = Math.min(1, availW / el.offsetWidth, availH / el.offsetHeight);
+    const el = $('result'), box = $('display'), ex = $('expr');
+    const fit = () => {
+      el.style.fontSize = '';
+      const availW = box.clientWidth - 8;
+      const availH = box.clientHeight - (ex.hidden ? 0 : ex.offsetHeight) - $('alt').offsetHeight - 28;
+      return Math.min(1, availW / el.offsetWidth, availH / el.offsetHeight);
+    };
+    ex.hidden = false;
+    let scale = fit();
+    if (scale < 0.7) { ex.hidden = true; scale = fit(); } // small screens: drop the expression line before shrinking the answer too much
     if (scale < 1) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * scale) + 'px';
   }
   window.addEventListener('resize', fitResult);
