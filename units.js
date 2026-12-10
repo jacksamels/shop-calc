@@ -66,7 +66,8 @@
 
   function trimDecimal(n, places) {
     if (!isFinite(n)) return '—';
-    const s = n.toFixed(places);
+    const f = Math.pow(10, places);
+    const s = (Math.round((n + Math.sign(n) * 1e-9) * f) / f).toFixed(places);
     return s.includes('.') ? s.replace(/\.?0+$/, '') : s;
   }
 

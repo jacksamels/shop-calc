@@ -6,6 +6,9 @@
     set(k, v) { try { localStorage.setItem('wc.' + k, JSON.stringify(v)); } catch {} },
   };
 
+  // Design preview: add ?glass to the URL to try the glass look.
+  if (/glass/.test(location.search)) document.body.classList.add('glass');
+
   // ---------- Tabs ----------
   document.getElementById('tabbar').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-view]');
@@ -186,6 +189,8 @@
 
   // Whole number drawn twice as large as the fraction (or decimals): 3 5/8″ -> big 3, normal 5/8″
   function bigWhole(text) {
+    const mm = text.match(/^(.*) mm$/); // mm: the whole number, decimals included, stays one size
+    if (mm) return '<span class="w">' + escapeHtml(mm[1]) + '</span><span class="f">mm</span>';
     const m = text.match(/^(-?\d+)?(\s?)(.*)$/);
     const whole = m[1] || '', rest = m[3] || '';
     return (whole ? '<span class="w">' + escapeHtml(whole) + '</span>' : '') +
