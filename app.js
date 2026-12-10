@@ -172,7 +172,7 @@
       $('alt').innerHTML = '&nbsp;';
     } else {
       const d = describe(toMm(v));
-      res.innerHTML = (d.approx ? '<span class="approx">≈</span>' : '') + escapeHtml(d.main);
+      res.innerHTML = (d.approx ? '<span class="approx">≈</span>' : '') + bigWhole(d.main);
       $('alt').innerHTML = d.alt.map(escapeHtml).join(' &nbsp;·&nbsp; ');
     }
     if (fresh) $('expr').textContent = (history[0] ? history[0].expr + ' =' : ' ');
@@ -180,7 +180,28 @@
     document.querySelectorAll('.keys .op').forEach((b) => b.classList.toggle('armed', isOp(last()) && last().op === b.dataset.k));
     document.querySelectorAll('#unitBtn [data-u]').forEach((s) => s.classList.toggle('on', s.dataset.u === unit));
     document.querySelectorAll('#precision button').forEach((b) => b.classList.toggle('on', +b.dataset.denom === denom));
+    fitResult();
   }
+
+
+  // Whole number drawn twice as large as the fraction (or decimals): 3 5/8″ -> big 3, normal 5/8″
+  function bigWhole(text) {
+    const m = text.match(/^(-?\d+)?(\s?)(.*)$/);
+    const whole = m[1] || '', rest = m[3] || '';
+    return (whole ? '<span class="w">' + escapeHtml(whole) + '</span>' : '') +
+      (rest ? '<span class="f">' + escapeHtml(rest) + '</span>' : '');
+  }
+
+  // Shrink the result only when a long number would not fit the screen width.
+  function fitResult() {
+    const el = $('result'), box = $('display');
+    el.style.fontSize = '';
+    const availW = box.clientWidth - 8;
+    const availH = box.clientHeight - $('expr').offsetHeight - $('alt').offsetHeight - 20;
+    const scale = Math.min(1, availW / el.offsetWidth, availH / el.offsetHeight);
+    if (scale < 1) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * scale) + 'px';
+  }
+  window.addEventListener('resize', fitResult);
 
   function escapeHtml(s) { return String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); }
 
