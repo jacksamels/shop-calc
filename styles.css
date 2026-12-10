@@ -57,3 +57,4 @@ button { font: inherit; color: inherit; border: 0; background: none; touch-actio
 .soon { margin: auto; text-align: center; color: var(--muted); }
 .soon h2 { color: var(--text); }
 .tabbar .ico.sp { font-size: 16px; }
+.keys .slash { font-size: 34px; font-weight: 600; }
