@@ -18,7 +18,10 @@
     <!-- CALCULATOR -->
     <section class="view active" id="view-calc" aria-label="Calculator">
       <header class="topbar">
-        <button class="pill" id="historyBtn" aria-label="History">History</button>
+        <button class="pill icon" id="historyBtn" aria-label="History"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/><path d="M9 6h12M9 12h12M9 18h12"/></svg></button>
+        <button class="unit" id="unitBtn" aria-label="Switch units">
+          <span data-u="in">in<span class="long">ches</span></span><span class="swap">⇄</span><span data-u="mm">mm</span>
+        </button>
         <div class="seg" id="precision" role="group" aria-label="Fraction precision">
           <button data-denom="16">1/16</button><button data-denom="32">1/32</button>
         </div>
@@ -28,12 +31,6 @@
         <div class="expr" id="expr">&nbsp;</div>
         <div class="result" id="result">0″</div>
         <div class="alt" id="alt">&nbsp;</div>
-      </div>
-
-      <div class="unitbar">
-        <button class="unit" id="unitBtn" aria-label="Switch units">
-          <span data-u="in">inches</span><span class="swap">⇄</span><span data-u="mm">mm</span>
-        </button>
       </div>
 
       <div class="keys" id="keys">
