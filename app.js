@@ -136,6 +136,7 @@
     unit = u;
     store.set('unit', unit);
     tokens.forEach((t, i) => { if (t.type === 'num' && isLength(i) && t.mm != null) t.text = lengthText(t.mm); });
+    document.dispatchEvent(new CustomEvent('wc-unit', { detail: unit }));
   }
 
   // ---------- Rendering ----------
@@ -237,6 +238,7 @@
     const b = e.target.closest('button[data-denom]');
     if (!b) return;
     denom = +b.dataset.denom; store.set('denom', denom); render();
+    document.dispatchEvent(new CustomEvent('wc-unit', { detail: unit }));
   });
   $('historyBtn').addEventListener('click', () => { renderHistory(); $('historySheet').hidden = false; });
   $('closeHistory').addEventListener('click', () => { $('historySheet').hidden = true; });
@@ -253,11 +255,15 @@
 
   // Hardware keyboard support (handy when testing on a computer)
   document.addEventListener('keydown', (e) => {
+    if (e.target.closest('input') || !document.getElementById('view-calc').classList.contains('active')) return;
     const map = { '*': '×', 'x': '×', '/': 'frac', '-': '−', '+': '+', '=': '=', 'Enter': '=', 'Backspace': 'back', 'Escape': 'C', '.': '.', ' ': 'space', 'd': '÷' };
     const k = /^\d$/.test(e.key) ? e.key : map[e.key];
     if (!k) return;
     e.preventDefault(); press(k); render();
   });
+
+  // Shared with the other tabs (tabs.js)
+  window.WCApp = { unit: () => unit, denom: () => denom, setUnit: (u) => { setUnit(u); render(); } };
 
   render();
 
