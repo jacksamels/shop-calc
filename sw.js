@@ -1,5 +1,5 @@
 // Bump VERSION whenever files change.
-const VERSION = 'shopcalc-v9';
+const VERSION = 'shopcalc-v10';
 const FILES = ['./', 'index.html', 'styles.css', 'units.js', 'app.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
