@@ -37,15 +37,15 @@ button { font: inherit; color: inherit; border: 0; background: none; touch-actio
 
 .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 10px; justify-items: center; }
 .keys button { width: min(100%, 9.6dvh); aspect-ratio: 1; border-radius: 50%; padding: 0; margin: 0;
-  display: flex; align-items: center; justify-content: center; line-height: 1; text-align: center; -webkit-appearance: none; appearance: none; background: var(--key); font-size: 30px; }
+  display: flex; align-items: center; justify-content: center; line-height: 1; text-align: center; -webkit-appearance: none; appearance: none; background: var(--key); font-size: 25.5px; }
 .keys button:active { background: var(--key-hi); }
-.keys .fn { background: var(--fn); color: #24190f; font-size: 26px; font-weight: 500; }
+.keys .fn { background: var(--fn); color: #24190f; font-size: 22.1px; font-weight: 500; }
 .keys .fn:active { background: #e0c7a5; }
-.keys .fn.small { font-size: 17px; padding: 0; white-space: nowrap; letter-spacing: -0.02em; }
-.keys .op { background: var(--op); font-size: 36px; color: #fff; }
+.keys .fn.small { font-size: 14.4px; padding: 0; white-space: nowrap; letter-spacing: -0.02em; }
+.keys .op { background: var(--op); font-size: 30.6px; color: #fff; }
 .keys .op:active { background: #ffb15e; }
 .keys .op.armed { background: var(--text); color: var(--op); }
-.keys .eq { background: var(--op-hi); font-size: 36px; color: #fff; }
+.keys .eq { background: var(--op-hi); font-size: 30.6px; color: #fff; }
 
 .tabbar { display: flex; background: var(--panel); border-top: 1px solid #000; padding-bottom: var(--safe-b); }
 .tabbar button { flex: 1; padding: 8px 0 6px; font-size: 11px; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px; }
@@ -63,7 +63,7 @@ button { font: inherit; color: inherit; border: 0; background: none; touch-actio
 .soon { margin: auto; text-align: center; color: var(--muted); }
 .soon h2 { color: var(--text); }
 .tabbar .ico.sp { font-size: 16px; }
-.keys .slash { font-size: 34px; font-weight: 600; }
+.keys .slash { font-size: 28.9px; font-weight: 600; }
 
 
 /* Optical centering: math symbols sit low in most fonts */
